@@ -1,0 +1,17 @@
+meta {
+  name: loggers - INFO
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/actuator/loggers/com.example.demo
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "configuredLevel": "INFO"
+  }
+}

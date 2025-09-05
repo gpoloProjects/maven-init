@@ -1,6 +1,18 @@
 spring:
   profiles:
     active: local
+  data:
+    mongodb:
+      # For local profile, use embedded MongoDB (no host/port specified)
+      database: localdb
+      auto-index-creation: true
+
+# Embedded MongoDB configuration for Spring Boot 3+
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 6.0.11
 
 # Actuator configuration
 management:
@@ -26,3 +38,12 @@ logging:
     # Spring Data MongoDB debugging
     org.springframework.data.mongodb: DEBUG
     org.springframework.data.mongodb.core: DEBUG
+
+---
+# Production profile configuration
+spring:
+  config:
+    activate:
+      on-profile: prod
+  # MongoDB connection is managed by MongoConfig.java which reads credentials from a file
+  # Production uses real MongoDB, not embedded

@@ -1,9 +1,0 @@
-spring:
-  config:
-    activate:
-      on-profile: prod
-  # MongoDB connection is managed by MongoConfig.java which reads credentials from a file
-  # Only need to disable embedded MongoDB in production
-  mongodb:
-    embedded:
-      enabled: false

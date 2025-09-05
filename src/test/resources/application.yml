@@ -1,13 +1,24 @@
 spring:
   data:
     mongodb:
-      # Remove fixed host/port to let embedded MongoDB choose
+      # For tests, use embedded MongoDB
       database: testdb
       auto-index-creation: true
-  mongodb:
-    embedded:
-      version: 6.0.11
-      enabled: true
-      # Let flapdoodle choose a random available port
-      features:
-        - SYNC_DELAY
+
+# Embedded MongoDB configuration for Spring Boot 3+ tests
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 6.0.11
+
+# Test logging configuration
+logging:
+  level:
+    # Flapdoodle embedded MongoDB debugging
+    de.flapdoodle.embed: DEBUG
+    de.flapdoodle.embed.mongo: DEBUG
+    de.flapdoodle.embed.process: DEBUG
+    # Spring Data MongoDB debugging
+    org.springframework.data.mongodb: DEBUG
+    org.springframework.data.mongodb.core: DEBUG

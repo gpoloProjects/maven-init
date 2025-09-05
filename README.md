@@ -1,6 +1,6 @@
 # Maven-Init Project
 
-This project demonstrates how to set up a Spring Boot application with JPA, Cucumber for BDD testing, and Bruno for API testing.
+This project demonstrates how to set up a Spring Boot application with MongoDB, embedded MongoDB for testing, and Bruno for API testing.
 
 ## Getting Started
 
@@ -10,27 +10,139 @@ This project demonstrates how to set up a Spring Boot application with JPA, Cucu
 - Maven
 - Git (optional)
 
+## Database Configuration
+
+This project uses MongoDB with different configurations for different environments:
+
+### Local Development (Embedded MongoDB)
+- **Profile**: `local` (default)
+- **Database**: Embedded MongoDB using Flapdoodle
+- **Port**: Automatically assigned random port
+- **Database Name**: `localdb`
+- **Setup**: No manual MongoDB installation required
+
+### Production
+- **Profile**: `prod`
+- **Database**: MongoDB Atlas or external MongoDB instance
+- **Configuration**: Reads credentials from file (`/mnt/mongo/write-creds.json`)
+- **Connection**: Uses connection string with authentication
+
+### Testing
+- **Database**: Embedded MongoDB (automatic)
+- **Database Name**: `testdb`
+- **Isolation**: Fresh instance for each test run
+
+## Embedded MongoDB Setup (Spring Boot 3+)
+
+This project uses the Spring Boot 3+ compatible embedded MongoDB setup:
+
+### Dependencies
+```xml
+<dependency>
+    <groupId>de.flapdoodle.embed</groupId>
+    <artifactId>de.flapdoodle.embed.mongo.spring3x</artifactId>
+    <version>4.11.0</version>
+    <scope>test</scope>
+</dependency>
+```
+
+### Configuration
+The embedded MongoDB is configured in `application.yml`:
+
+```yaml
+# Embedded MongoDB configuration for Spring Boot 3+
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 6.0.11
+
+spring:
+  data:
+    mongodb:
+      database: localdb
+      auto-index-creation: true
+```
+
+### Benefits
+- ✅ No manual MongoDB installation required
+- ✅ Automatic startup/shutdown with application
+- ✅ Isolated testing environment
+- ✅ Random port assignment prevents conflicts
+- ✅ Fresh database for each test run
+
 ### Running the Application
 
-To run the application:
+To run the application in local mode (with embedded MongoDB):
 
 ```bash
 mvn spring-boot:run
 ```
 
+To run with production profile:
+
+```bash
+mvn spring-boot:run -Dspring.profiles.active=prod
+```
+
 ### Running Tests
 
-To run all tests including Cucumber tests:
+To run all tests (uses embedded MongoDB automatically):
 
 ```bash
 mvn test
 ```
 
-To run only Cucumber tests:
+The embedded MongoDB will automatically:
+- Start before tests begin
+- Create a fresh database instance
+- Shut down after tests complete
 
-```bash
-mvn test -Dtest=CucumberTestRunner
+## Health Monitoring
+
+The application includes Spring Boot Actuator endpoints:
+
+- **Health Check**: `GET /actuator/health`
+- **Loggers**: `GET /actuator/loggers`
+- **Metrics**: `GET /actuator/metrics`
+
+### MongoDB Health Check
+When running locally, the health endpoint will show the embedded MongoDB status:
+
+```json
+{
+  "status": "UP",
+  "components": {
+    "mongo": {
+      "status": "UP",
+      "details": {
+        "version": "6.0.11"
+      }
+    }
+  }
+}
 ```
+
+## Troubleshooting
+
+### Embedded MongoDB Issues
+If you encounter issues with embedded MongoDB:
+
+1. **Port Conflicts**: The embedded MongoDB uses random ports to avoid conflicts
+2. **Version Issues**: MongoDB version is specified in configuration (6.0.11)
+3. **Debug Logging**: Enable debug logging in `application.yml`:
+   ```yaml
+   logging:
+     level:
+       de.flapdoodle.embed: DEBUG
+   ```
+
+### Company Network Issues
+If embedded MongoDB fails on corporate networks:
+- Check firewall settings
+- Verify Docker Desktop is running (if required)
+- Test with different MongoDB versions
+- Check proxy settings
 
 ## Running Bruno API Tests
 

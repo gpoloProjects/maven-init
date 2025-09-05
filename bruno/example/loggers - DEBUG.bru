@@ -1,0 +1,17 @@
+meta {
+  name: loggers - DEBUG
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/actuator/loggers/com.example.demo
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "configuredLevel": "DEBUG"
+  }
+}
