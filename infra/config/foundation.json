@@ -1,0 +1,12 @@
+{
+  "aws": {
+    "account": "",
+    "region": "us-east-1"
+  },
+  "ecrRepositoryName": "maven-init",
+  "github": {
+    "owner": "gpoloProjects",
+    "repo": "maven-init",
+    "createOidcProvider": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "envName": "prod",
+  "aws": {
+    "account": "",
+    "region": "us-east-1"
+  },
+  "service": {
+    "cpu": "0.25 vCPU",
+    "memory": "0.5 GB",
+    "port": 8080,
+    "imageTag": "prod",
+    "autoDeployOnImagePush": true,
+    "healthCheckPath": "/actuator/health",
+    "autoScaling": {
+      "minInstances": 1,
+      "maxInstances": 5,
+      "maxConcurrency": 80
+    }
+  },
+  "app": {
+    "springProfile": "prod",
+    "mongoEndpoint": "REPLACE-WITH-YOUR-CLUSTER.mongodb.net",
+    "mongoDbName": "mydb",
+    "extraEnvironment": {}
+  }
+}

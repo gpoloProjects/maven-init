@@ -2,6 +2,17 @@
 
 This project demonstrates how to set up a Spring Boot application with MongoDB, embedded MongoDB for testing, and Bruno for API testing.
 
+## Deployment & Infrastructure (DevOps as Code)
+
+All infrastructure is code — no console clicking. An AI assistant (or you) edits config files and applies them:
+
+- **[`infra/`](infra/README.md)** — AWS CDK app. Runs the service on App Runner: auto-scales with traffic, costs ~$2–3/month when idle. Edit `infra/config/<env>.json`, run `cdk deploy`.
+- **[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)** — CI/CD. Push to `main` → tests run → image built and pushed to ECR → prod redeploys automatically (OIDC auth, no stored AWS keys).
+- **[`cloudflare/`](cloudflare/README.md)** — DNS/TLS/security managed declaratively via the Cloudflare API. Edit `cloudflare/config/zone.json`, run `node cloudflare/apply.mjs`.
+- **[`Dockerfile`](Dockerfile)** — container build; MongoDB Atlas credentials are injected from AWS Secrets Manager at runtime (see `scripts/set-mongo-secret.sh`).
+
+Start with the one-time setup guide in [`infra/README.md`](infra/README.md).
+
 ## Getting Started
 
 ### Prerequisites
